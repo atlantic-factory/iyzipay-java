@@ -1,9 +1,11 @@
 package com.iyzipay.model.subscription;
 
+import com.google.gson.annotations.SerializedName;
 import com.iyzipay.HttpClient;
 import com.iyzipay.IyzipayResource;
 import com.iyzipay.Options;
 import com.iyzipay.PagingRequest;
+import com.iyzipay.model.subscription.resource.SubscriptionSearchData;
 import com.iyzipay.request.subscription.SearchSubscriptionRequest;
 import org.apache.commons.lang3.StringUtils;
 
@@ -11,6 +13,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class SubscriptionSearch extends IyzipayResource {
+
+    @SerializedName("data")
+    private SubscriptionSearchData subscriptionSearchData;
 
     public static SubscriptionSearch search(SearchSubscriptionRequest request, PagingRequest pagingRequest, Options options) {
         String path = "/v2/subscription/subscriptions";
@@ -31,6 +36,14 @@ public class SubscriptionSearch extends IyzipayResource {
                 getHttpHeadersV2(path, null, options),
                 null,
                 SubscriptionSearch.class);
+    }
+
+    public SubscriptionSearchData getSubscriptionSearchData() {
+        return subscriptionSearchData;
+    }
+
+    public void setSubscriptionSearchData(SubscriptionSearchData subscriptionSearchData) {
+        this.subscriptionSearchData = subscriptionSearchData;
     }
 
     private static class SubscriptionSearchQueryParamBuilder {
