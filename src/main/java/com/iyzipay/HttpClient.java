@@ -70,7 +70,7 @@ public class HttpClient {
             raw = (null != proxy) ? new URL(url).openConnection(proxy) : new URL(url).openConnection();
             conn = HttpsURLConnection.class.cast(raw);
 
-            conn.setSSLSocketFactory(socketFactory);
+            conn.setSSLSocketFactory(new SingleConnectionSSLSocketFactory(socketFactory));
             conn.setRequestMethod(httpMethod.name());
 
             conn.setConnectTimeout(TIMEOUT);
